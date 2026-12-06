@@ -1,6 +1,6 @@
 # Khuyến Lab: tải về
 
-Trang tải app Khuyến Lab cho kỹ thuật viên WeatherPlus: **https://weatherplus-jsc.github.io/khuyen-lab-tai-ve/**
+Trang tải app Khuyến Lab cho kỹ thuật viên WeatherPlus: **https://weatherplus-jsc.github.io/khuyen-lab-download/**
 
 Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), không chứa mã nguồn.
 
@@ -12,8 +12,8 @@ Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), 
    `KhuyenLab-mac.zip`, ghi chú dạng danh sách `- ...`:
 
    ```
-   gh release create vX.Y.Z KhuyenLab-Setup.exe --repo weatherplus-jsc/khuyen-lab-tai-ve --title "Khuyến Lab X.Y.Z" --notes-file ghi-chu.md
-   gh release upload vX.Y.Z KhuyenLab-mac.zip --repo weatherplus-jsc/khuyen-lab-tai-ve
+   gh release create vX.Y.Z KhuyenLab-Setup.exe --repo weatherplus-jsc/khuyen-lab-download --title "Khuyến Lab X.Y.Z" --notes-file ghi-chu.md
+   gh release upload vX.Y.Z KhuyenLab-mac.zip --repo weatherplus-jsc/khuyen-lab-download
    ```
 
 Nút tải trên trang luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không cần sửa trang.

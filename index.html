@@ -62,9 +62,9 @@
     <img src="icon.png" alt="">
     <h1>Khuyến Lab</h1>
     <p>Nạp nhanh. Kiểm tra chắc.</p>
-    <a class="btn" id="dl-main" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
+    <a class="btn" id="dl-main" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
     <div class="meta">
-      <a id="dl-other" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a> ·
+      <a id="dl-other" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a> ·
       <a href="huong-dan.html">Hướng dẫn sử dụng</a>
     </div>
     <div class="meta">Mở app cần đăng nhập bằng tài khoản dlgbox.</div>
@@ -100,7 +100,7 @@
 // Hỏi GitHub xem bản mới nhất có file Mac chưa. Lỗi mạng: link "latest/download" cố định vẫn tải được.
 const WIN = { label: "Tải cho Windows", file: "KhuyenLab-Setup.exe" };
 const MAC = { label: "Tải cho Mac", file: "KhuyenLab-mac.zip" };
-const BASE = "https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/";
+const BASE = "https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/";
 const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
 const main = document.getElementById("dl-main"), other = document.getElementById("dl-other");
 const [mine, rest] = isMac ? [MAC, WIN] : [WIN, MAC];
@@ -109,7 +109,7 @@ other.href = BASE + rest.file; other.textContent = rest.label;
 
 (async () => {
   try {
-    const r = await fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest");
+    const r = await fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-download/releases/latest");
     if (!r.ok) return;
     const rel = await r.json();
     const asset = (f) => rel.assets.find((a) => a.name === f);
