@@ -43,6 +43,7 @@
   tr:last-child td { border-bottom: none; }
   figure { margin: 14px 0 4px; }
   figure img { width: 100%; border: 1px solid var(--line); border-radius: 10px; display: block; }
+  figure.small img { max-width: 320px; margin: 0 auto; }
   figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; text-align: center; }
   code { background: var(--accent-soft); border-radius: 4px; padding: 1px 5px; font-size: 13px; }
 </style>
@@ -60,87 +61,98 @@
     <a href="#kiem-tra">Kiểm tra mạch</a>
     <a href="#nap-rlg">Nạp Rainlogger</a>
     <a href="#nap-dtlg">Nạp Datalogger</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#mqtt">MQTT client</a>
     <a href="#loi">Lỗi thường gặp</a>
   </nav>
 
   <section id="cai-dat">
-    <h2>Cài đặt và đăng nhập</h2>
+    <h2>Cài đặt</h2>
     <h3>Windows</h3>
     <ol>
-      <li>Tải bộ cài ở trang tải, chạy <code>KhuyenLab-Setup.exe</code>.</li>
+      <li>Chạy <code>KhuyenLab-Setup.exe</code>.</li>
       <li>Windows báo <i>"Windows protected your PC"</i>: bấm <b>More info → Run anyway</b>.</li>
-      <li>Bấm <b>Next → Finish</b>. Mở app từ Start menu.</li>
+      <li>Bấm <b>Next → Finish</b>.</li>
     </ol>
     <h3>macOS</h3>
     <ol>
-      <li>Tải <code>KhuyenLab-mac.zip</code>, bấm đúp để giải nén, kéo <code>KhuyenLab.app</code> vào Applications.</li>
-      <li>Lần đầu mở: <b>chuột phải</b> vào app → <b>Open</b> → <b>Open</b>.</li>
+      <li>Giải nén <code>KhuyenLab-mac.zip</code>, kéo <code>KhuyenLab.app</code> vào Applications.</li>
+      <li>Lần đầu mở: <b>chuột phải → Open → Open</b>.</li>
     </ol>
     <h3>Đăng nhập</h3>
-    <p>Dùng tài khoản <b>dlgbox</b> (cùng tài khoản trang dlgbox.tramthoitiet.vn). Máy cần có mạng.</p>
-    <p class="muted">Cắm dây mà máy không thấy cổng: cài driver CH340 cho dây USB–UART.
-      Có bản mới: thanh bên hiện thẻ <b>Có bản mới</b>, bấm <b>Tải bản mới</b> rồi chạy bộ cài.</p>
+    <p>Dùng tài khoản <b>dlgbox</b>.</p>
+    <figure class="small"><img src="anh/dang-nhap.png" alt="Màn hình đăng nhập"></figure>
   </section>
 
   <section id="kiem-tra">
     <h2>Kiểm tra mạch</h2>
     <ol>
-      <li>Cấp nguồn cho mạch, cắm dây USB–UART vào cổng debug. Thanh trên cùng hiện <b>Đã kết nối</b>.</li>
-      <li>Chọn mục <b>Kiểm tra mạch</b> ở thanh bên, bấm <b>Kiểm tra</b>.</li>
-      <li>Chờ app đọc log (tối đa khoảng 75 giây). App kết luận mạch tốt hay hỏng ở đâu và ghi <b>việc cần làm</b>.</li>
-      <li>Làm theo việc cần làm. Không tự xử lý được thì chuyển kỹ thuật kèm file log.</li>
+      <li>Cấp nguồn cho mạch, cắm dây USB–UART vào cổng debug.</li>
+      <li>Mục <b>Kiểm tra mạch</b> → bấm <b>Kiểm tra</b>.</li>
+      <li>Chờ app đọc log rồi làm theo <b>việc cần làm</b>.</li>
     </ol>
-      <figure><img src="anh/kiem-tra-loi.png" alt="Kết quả: mạch chưa nhận thẻ SIM, kèm việc cần làm"><figcaption>Mạch lỗi: app nói lỗi gì và việc cần làm</figcaption></figure>
-    <p class="muted">Muốn chắc mạch gửi được dữ liệu lên server: bấm <b>Gửi thử</b> (tạo thêm một bản ghi thật).
-      Loại mạch (Rainlogger / Datalogger) app tự nhận từ log.</p>
+    <figure><img src="anh/kiem-tra-loi.png" alt="Kết quả kiểm tra: mạch chưa nhận thẻ SIM"></figure>
   </section>
 
   <section id="nap-rlg">
-    <h2>Nạp firmware Rainlogger <span class="muted">(chỉ Windows)</span></h2>
+    <h2>Nạp Rainlogger <span class="muted">(chỉ Windows)</span></h2>
     <ol>
-      <li>Mục <b>Nạp firmware</b> → chọn <b>Rainlogger</b>, chọn loại mạch đúng chữ in trên module
-        (A7677S MANV / A7672S FASE / A7672S LASE).</li>
-      <li>Chọn <b>Mạch mới</b> (mạch chưa có firmware) hoặc <b>Cập nhật</b> (mạch đang chạy). App chọn sẵn bản mới nhất.</li>
-      <li>Cắm dây USB–UART để app tự kiểm tra sau khi nạp. Bấm <b>Nạp</b>.</li>
-      <li>Đưa module vào chế độ nạp theo hướng dẫn trên màn hình:
+      <li>Mục <b>Nạp firmware</b> → <b>Rainlogger</b>, chọn loại module đúng chữ in trên module.</li>
+      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>, bấm <b>Nạp</b>.</li>
+      <li>Đưa module vào chế độ nạp:
         <ul>
-          <li><b>A7677S:</b> giữ PWRKEY1 khoảng 3 giây cho module tắt → giữ BOOT1 → bấm PWRKEY1 khoảng 1 giây.
-            App thấy cổng nạp thì thả BOOT1.</li>
+          <li><b>A7677S:</b> giữ PWRKEY1 cho module tắt → giữ BOOT1 → bấm PWRKEY1 → thả BOOT1.</li>
           <li><b>A7672S:</b> giữ BOOT1 + RESET tới khi LED3 sáng.</li>
         </ul>
       </li>
-      <li>App tự nạp, chờ mạch khởi động lại và báo <b>✓</b> hoặc <b>✗</b>.
-        Lỗi thì làm lại; thử 3 lần vẫn lỗi thì kết luận mạch lỗi.</li>
+      <li>Chờ app báo <b>✓</b>. Báo <b>✗</b> thì làm lại.</li>
     </ol>
-      <figure><img src="anh/nap-che-do-nap.png" alt="App hướng dẫn từng bước đưa module A7677S vào chế độ nạp"><figcaption>Chọn loại mạch, bấm Nạp, rồi làm theo các bước trên màn hình</figcaption></figure>
+    <figure><img src="anh/nap-che-do-nap.png" alt="App hướng dẫn đưa module vào chế độ nạp"></figure>
   </section>
 
   <section id="nap-dtlg">
-    <h2>Nạp firmware Datalogger</h2>
+    <h2>Nạp Datalogger</h2>
     <ol>
-      <li>Mục <b>Nạp firmware</b> → chọn <b>Datalogger</b>, chọn đúng <b>WiFi</b> hoặc <b>4G</b>
-        (nạp nhầm thì mạch không lên mạng).</li>
-      <li>Chọn <b>Mạch mới</b> (bootloader + firmware) hoặc <b>Cập nhật</b> (chỉ firmware).</li>
-      <li>Cắm dây RS232–USB vào cổng cấu hình của mạch.</li>
+      <li>Mục <b>Nạp firmware</b> → <b>Datalogger</b>, chọn <b>WiFi</b> hoặc <b>4G</b>.</li>
+      <li>Chọn <b>Mạch mới</b> hoặc <b>Cập nhật</b>.</li>
+      <li>Cắm dây RS232–USB vào cổng cấu hình.</li>
       <li>Trên mạch: <b>giữ BOOT, bấm RESET, nhả BOOT</b>. Bấm <b>Nạp</b>.</li>
-      <li>Nạp xong, app nhắc <b>bấm RESET</b> (không giữ BOOT). App đọc lại phiên bản và báo kết quả.</li>
+      <li>Nạp xong: bấm <b>RESET</b>, chờ app báo kết quả.</li>
     </ol>
-    <p class="muted">App không xoá cấu hình máy (ID, server, Modbus giữ nguyên).</p>
+    <figure><img src="anh/nap-datalogger.png" alt="Trang nạp firmware Datalogger"></figure>
+  </section>
+
+  <section id="terminal">
+    <h2>Terminal</h2>
+    <ol>
+      <li>Cắm dây USB–UART, mục <b>Terminal</b>: log hiện kèm giờ.</li>
+      <li>Gõ lệnh ở ô dưới, hoặc bấm nút ở cột <b>Lệnh nhanh</b>.</li>
+    </ol>
+    <p>Log tự lưu trong <code>KhuyenLab\logs</code> ở thư mục người dùng.</p>
+    <figure><img src="anh/terminal.png" alt="Trang Terminal"></figure>
+  </section>
+
+  <section id="mqtt">
+    <h2>MQTT client</h2>
+    <ol>
+      <li>Mục <b>MQTT client</b> → bấm <b>Kết nối</b>.</li>
+      <li>Chọn ID mạch ở cột trái để xem số liệu mạch gửi lên.</li>
+      <li>Tab <b>Lệnh và phản hồi</b>: gửi lệnh tới mạch ở trạm, trả lời sau khoảng 20 giây.</li>
+    </ol>
+    <figure><img src="anh/mqtt.png" alt="Trang MQTT client"></figure>
   </section>
 
   <section id="loi">
     <h2>Lỗi thường gặp</h2>
     <table>
       <tr><th>Hiện tượng</th><th>Xử lý</th></tr>
-      <tr><td>Cắm dây mà không thấy cổng</td><td>Cài driver CH340; thử dây khác (dây chỉ sạc không có dữ liệu)</td></tr>
-      <tr><td>"Cổng đang được dùng ở nơi khác"</td><td>Đóng Termite / PuTTY / phần mềm nạp đang mở cổng đó</td></tr>
-      <tr><td>Thanh trên báo "Mất kết nối"</td><td>Dây lỏng hoặc bị rút; cắm lại là app tự nối</td></tr>
-      <tr><td>Mạch không trả lời lệnh</td><td>Kiểm tra đúng loại mạch, dây TX / RX</td></tr>
-      <tr><td>Nạp Rainlogger báo chưa vào chế độ nạp</td><td>Tháo nguồn, làm lại thao tác nút</td></tr>
-      <tr><td>Nạp Datalogger báo "Chip không trả lời"</td><td>Chưa vào chế độ nạp (giữ BOOT + bấm RESET) hoặc sai cổng</td></tr>
+      <tr><td>Không thấy cổng</td><td>Cài driver CH340, thử dây khác</td></tr>
+      <tr><td>"Cổng đang được dùng ở nơi khác"</td><td>Đóng phần mềm khác đang mở cổng</td></tr>
+      <tr><td>"Mất kết nối"</td><td>Cắm lại dây</td></tr>
+      <tr><td>Mạch không trả lời lệnh</td><td>Kiểm tra loại mạch, dây TX / RX</td></tr>
+      <tr><td>Rainlogger chưa vào chế độ nạp</td><td>Tháo nguồn, làm lại thao tác nút</td></tr>
+      <tr><td>Datalogger "Chip không trả lời"</td><td>Giữ BOOT + bấm RESET lại, kiểm tra cổng</td></tr>
     </table>
-    <p class="muted">Gửi kỹ thuật file log trong thư mục <code>KhuyenLab\logs\&lt;ngày&gt;</code> (thư mục người dùng)
-      thay vì chụp màn hình.</p>
   </section>
 </main>
 </body>
