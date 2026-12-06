@@ -22,12 +22,10 @@
   .btn { display:block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
          border-radius:10px; padding:13px; font-size:16px; }
   .btn:hover { background:var(--accent-hover); }
+  .btn + .btn { margin-top:12px; }
   .btn.alt { background:var(--card); color:var(--text); border:1px solid var(--line); }
   .btn.alt:hover { border-color:var(--accent); }
   .btn[aria-disabled="true"] { color:var(--muted); pointer-events:none; }
-  .hint { color:var(--muted); font-size:13px; margin:6px 0 18px; }
-  footer { margin-top:20px; font-size:13px; }
-  a.link { color:var(--muted); }
 </style>
 </head>
 <body>
@@ -37,12 +35,9 @@
   <p id="ver">Nạp firmware và kiểm tra mạch</p>
 
   <a class="btn" id="win" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
-  <p class="hint">Chạy file vừa tải. Windows cảnh báo thì bấm <b>More info → Run anyway</b>.</p>
 
   <a class="btn alt" id="mac" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a>
-  <p class="hint">Giải nén, kéo vào Applications. Lần đầu: chuột phải → <b>Open</b>. Mac chưa nạp được Rainlogger.</p>
 
-  <footer><a class="link" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases">Các bản trước</a></footer>
 </main>
 <script>
 // Hiện số version của bản mới nhất; bản chưa có file Mac thì khoá nút Mac.
