@@ -64,7 +64,8 @@
     <p>Nạp nhanh. Kiểm tra chắc.</p>
     <a class="btn" id="dl-main" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
     <div class="meta">
-      <a id="dl-other" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a> ·
+      <a id="dl-a" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac-apple.zip">Mac chip Apple</a> ·
+      <a id="dl-b" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac-intel.zip">Mac Intel</a> ·
       <a href="huong-dan.html">Hướng dẫn sử dụng</a>
     </div>
     <div class="meta">Mở app cần đăng nhập bằng tài khoản dlgbox.</div>
@@ -89,6 +90,7 @@
     <div class="box">
       <details><summary>Đăng nhập bằng tài khoản nào?</summary><p>Tài khoản dlgbox, cùng tài khoản trang dlgbox.tramthoitiet.vn.</p></details>
       <details><summary>Windows báo "Windows protected your PC"?</summary><p>Bấm More info → Run anyway.</p></details>
+      <details><summary>Mac của tôi là chip Apple hay Intel?</summary><p>Bấm logo Apple → About This Mac. Dòng Chip ghi "Apple M…" là chip Apple; dòng Processor ghi "Intel" là Intel.</p></details>
       <details><summary>Mac nạp được Rainlogger không?</summary><p>Chưa. Phần mềm nạp của SIMCom chỉ chạy trên Windows.</p></details>
       <details><summary>Cắm dây mà app không thấy cổng?</summary><p>Cài driver CH340, hoặc thử dây khác (dây chỉ sạc không có dữ liệu).</p></details>
       <details><summary>Cập nhật bản mới thế nào?</summary><p>App tự báo "Có bản mới" ở thanh bên. Bấm Tải bản mới rồi chạy bộ cài.</p></details>
@@ -96,25 +98,43 @@
   </section>
 </main>
 <script>
-// Nút chính theo hệ điều hành đang dùng; link nhỏ là bản còn lại.
-// Hỏi GitHub xem bản mới nhất có file Mac chưa. Lỗi mạng: link "latest/download" cố định vẫn tải được.
-const WIN = { label: "Tải cho Windows", file: "KhuyenLab-Setup.exe" };
-const MAC = { label: "Tải cho Mac", file: "KhuyenLab-mac.zip" };
+// Nút chính theo máy đang dùng; link nhỏ là các bản còn lại.
+// Mac: trình duyệt luôn báo "Intel" nên đoán chip qua tên card đồ hoạ (Chrome: "Apple M1",
+// "Intel Iris"…); Safari giấu tên (chỉ "Apple GPU") thì mặc định chip Apple.
+// Hỏi GitHub xem bản mới nhất có đủ file chưa. Lỗi mạng: link "latest/download" cố định vẫn tải được.
 const BASE = "https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/";
+const WIN = { label: "Tải cho Windows", short: "Windows", file: "KhuyenLab-Setup.exe" };
+const APPLE = { label: "Tải cho Mac chip Apple", short: "Mac chip Apple", file: "KhuyenLab-mac-apple.zip" };
+const INTEL = { label: "Tải cho Mac Intel", short: "Mac Intel", file: "KhuyenLab-mac-intel.zip" };
+
+function macIsIntel() {
+  try {
+    const gl = document.createElement("canvas").getContext("webgl");
+    const ext = gl && gl.getExtension("WEBGL_debug_renderer_info");
+    const gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : "";
+    return /Intel|AMD|Radeon|NVIDIA/i.test(gpu) && !/Apple M/i.test(gpu);
+  } catch (e) { return false; }
+}
+
 const isMac = /Mac/i.test(navigator.platform || navigator.userAgent);
-const main = document.getElementById("dl-main"), other = document.getElementById("dl-other");
-const [mine, rest] = isMac ? [MAC, WIN] : [WIN, MAC];
-main.href = BASE + mine.file; main.textContent = mine.label;
-other.href = BASE + rest.file; other.textContent = rest.label;
+const order = !isMac ? [WIN, APPLE, INTEL] : macIsIntel() ? [INTEL, APPLE, WIN] : [APPLE, INTEL, WIN];
+const links = [["dl-main", "label"], ["dl-a", "short"], ["dl-b", "short"]].map(([id, key], i) => {
+  const el = document.getElementById(id);
+  el.href = BASE + order[i].file; el.textContent = order[i][key];
+  return [el, order[i]];
+});
 
 (async () => {
   try {
     const r = await fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-download/releases/latest");
     if (!r.ok) return;
     const rel = await r.json();
-    const asset = (f) => rel.assets.find((a) => a.name === f);
-    const off = (el) => { el.textContent = "Bản Mac sắp có"; el.setAttribute("aria-disabled", "true"); };
-    if (!asset(MAC.file)) off(isMac ? main : other);
+    for (const [el, item] of links) {
+      if (!rel.assets.some((a) => a.name === item.file)) {
+        el.textContent = `${item.short} sắp có`;
+        el.setAttribute("aria-disabled", "true");
+      }
+    }
   } catch (e) { /* giữ nội dung tĩnh */ }
 })();
 </script>
