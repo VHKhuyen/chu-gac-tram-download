@@ -4,57 +4,119 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Khuyến Lab: tải về</title>
+<meta name="description" content="Khuyến Lab: phần mềm nạp firmware và kiểm tra mạch Rainlogger / Datalogger của WeatherPlus.">
 <link rel="icon" type="image/png" href="icon.png">
 <style>
-  :root { --bg:#F5F5F7; --card:#FFF; --text:#1D1D1F; --muted:#6E6E73; --line:#E5E5EA;
-          --accent:#0A6CFF; --accent-hover:#0052C7; }
+  :root {
+    --bg: #F5F5F7; --card: #FFFFFF; --text: #1D1D1F; --muted: #6E6E73; --line: #E5E5EA;
+    --accent: #0A6CFF; --accent-hover: #0052C7; --accent-soft: #E6F0FF; --ok: #30A46C;
+  }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#1C1C1E; --card:#2C2C2E; --text:#F5F5F7; --muted:#A1A1A6; --line:#3A3A3C;
-            --accent:#0A84FF; --accent-hover:#409CFF; }
+    :root {
+      --bg: #1C1C1E; --card: #2C2C2E; --text: #F5F5F7; --muted: #A1A1A6; --line: #3A3A3C;
+      --accent: #0A84FF; --accent-hover: #409CFF; --accent-soft: rgba(10,132,255,.24); --ok: #3DD68C;
+    }
   }
   * { box-sizing: border-box; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--text);
-         font:15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-  main { width:100%; max-width:440px; padding:32px 20px; text-align:center; }
-  img { width:72px; height:72px; }
-  h1 { font-size:26px; margin:12px 0 2px; }
-  #ver { color:var(--muted); font-size:14px; margin:0 0 28px; }
-  .btn { display:block; background:var(--accent); color:#fff; text-decoration:none; font-weight:600;
-         border-radius:10px; padding:13px; font-size:16px; }
-  .btn:hover { background:var(--accent-hover); }
-  .btn + .btn { margin-top:12px; }
-  .btn.alt { background:var(--card); color:var(--text); border:1px solid var(--line); }
-  .btn.alt:hover { border-color:var(--accent); }
-  .btn[aria-disabled="true"] { color:var(--muted); pointer-events:none; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 8px; }
+  header img { width: 64px; height: 64px; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -.01em; }
+  .lead { color: var(--muted); margin: 4px 0 28px; }
+  .version { display: inline-block; background: var(--accent-soft); color: var(--accent);
+    border-radius: 10px; padding: 2px 10px; font-size: 13px; font-weight: 600; margin-left: 4px; }
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .card h2 { font-size: 17px; margin: 0 0 4px; }
+  .card p { color: var(--muted); margin: 0 0 16px; font-size: 14px; }
+  .btn { display: block; text-align: center; background: var(--accent); color: #fff; text-decoration: none;
+    font-weight: 600; border-radius: 8px; padding: 11px 14px; }
+  .btn:hover { background: var(--accent-hover); }
+  .btn[aria-disabled="true"] { background: var(--line); color: var(--muted); pointer-events: none; }
+  .size { display: block; text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; min-height: 18px; }
+  .note { color: var(--muted); font-size: 13px; text-align: center; margin: 14px 0 0; }
+  section { margin-top: 36px; }
+  section h2 { font-size: 19px; margin: 0 0 12px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  tr:last-child td { border-bottom: none; }
+  .yes { color: var(--ok); font-weight: 600; }
+  .no { color: var(--muted); }
+  a { color: var(--accent); }
 </style>
 </head>
 <body>
 <main>
-  <img src="icon.png" alt="">
-  <h1>Khuyến Lab</h1>
-  <p id="ver">Nạp firmware và kiểm tra mạch</p>
+  <header>
+    <img src="icon.png" alt="">
+    <div>
+      <h1>Khuyến Lab <span class="version" id="ver">bản mới nhất</span></h1>
+    </div>
+  </header>
+  <p class="lead">Nạp firmware và kiểm tra mạch Rainlogger, Datalogger trong một cửa sổ: app tự đọc log, chỉ ra lỗi ở đâu và cách xử lý.</p>
 
-  <a class="btn" id="win" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
+  <div class="cards">
+    <div class="card">
+      <h2>Windows</h2>
+      <p>Windows 10 / 11.</p>
+      <a class="btn" id="dl-win" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-Setup.exe">Tải cho Windows</a>
+      <span class="size" id="size-win"></span>
+    </div>
+    <div class="card">
+      <h2>macOS</h2>
+      <p>Mac chip Apple (M1 trở lên).</p>
+      <a class="btn" id="dl-mac" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a>
+      <span class="size" id="size-mac"></span>
+    </div>
+  </div>
+  <p class="note">Mở app cần đăng nhập bằng tài khoản dlgbox.</p>
 
-  <a class="btn alt" id="mac" href="https://github.com/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest/download/KhuyenLab-mac.zip">Tải cho Mac</a>
+  <section>
+    <h2>App làm được gì</h2>
+    <div class="box">
+      <table>
+        <tr><th>Việc</th><th>Windows</th><th>Mac</th></tr>
+        <tr><td>Kiểm tra mạch: đọc log, chỉ ra bước hỏng và cách xử lý</td><td class="yes">có</td><td class="yes">có</td></tr>
+        <tr><td>Terminal: xem log có giờ, gửi lệnh, tự lưu log</td><td class="yes">có</td><td class="yes">có</td></tr>
+        <tr><td>Nạp Datalogger (boot + firmware, giữ cấu hình máy)</td><td class="yes">có</td><td class="yes">có</td></tr>
+        <tr><td>Nạp Rainlogger (A7672S FASE / LASE, A7677S MANV)</td><td class="yes">có</td><td class="no">không</td></tr>
+        <tr><td>MQTT client: xem bản tin mạch gửi lên server</td><td class="yes">có</td><td class="yes">có</td></tr>
+      </table>
+    </div>
+  </section>
 
 </main>
 <script>
-// Hiện số version của bản mới nhất; bản chưa có file Mac thì khoá nút Mac.
-// Lỗi mạng: trang vẫn dùng được (nút tải là link cố định tới bản mới nhất).
-fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest")
-  .then((r) => (r.ok ? r.json() : null))
-  .then((rel) => {
-    if (!rel) return;
-    document.getElementById("ver").textContent =
-      `Bản ${rel.tag_name.replace(/^v/, "")} · ${new Date(rel.published_at).toLocaleDateString("vi-VN")}`;
-    if (!rel.assets.some((a) => a.name === "KhuyenLab-mac.zip")) {
-      const mac = document.getElementById("mac");
-      mac.textContent = "Bản Mac sắp có";
-      mac.setAttribute("aria-disabled", "true");
+// Lấy thông tin bản mới nhất từ GitHub để hiện số version và dung lượng.
+// Lỗi mạng / hết lượt API: nút tải vẫn dùng được (link "latest/download" cố định).
+(async () => {
+  try {
+    const r = await fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-tai-ve/releases/latest");
+    if (!r.ok) return;
+    const rel = await r.json();
+    const date = new Date(rel.published_at).toLocaleDateString("vi-VN");
+    document.getElementById("ver").textContent = `${rel.tag_name} · ${date}`;
+    const mb = (a) => `${(a.size / 1048576).toFixed(0)} MB`;
+    const find = (name) => rel.assets.find((a) => a.name === name);
+    const win = find("KhuyenLab-Setup.exe");
+    const mac = find("KhuyenLab-mac.zip");
+    if (win) document.getElementById("size-win").textContent = mb(win);
+    if (mac) {
+      document.getElementById("size-mac").textContent = mb(mac);
+    } else {
+      const b = document.getElementById("dl-mac");
+      b.textContent = "Bản Mac sắp có";
+      b.setAttribute("aria-disabled", "true");
     }
-  })
-  .catch(() => {});
+  } catch (e) { /* giữ nguyên nội dung tĩnh */ }
+})();
 </script>
 </body>
 </html>
