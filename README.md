@@ -19,7 +19,6 @@ Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), 
 
 Nút tải trên trang luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không cần sửa trang.
 
-> 09/12/2026: app đổi tên Khuyến Lab → Chú Gác Trạm. Bản 1.0.0 đã thay file Mac / Linux bằng
-> `ChuGacTram-*`; Windows tạm giữ `KhuyenLab-Setup.exe` (trang tải trỏ tới file đó) tới khi build
-> được `ChuGacTram-Setup.exe` trên máy Windows. Khi có: tải lên bản phát hành, xoá file cũ, đổi
-> `WIN.file` và link `dl-main` trong `index.html`, dòng "Chạy …" trong `huong-dan.html`.
+> 09/12/2026: app đổi tên Khuyến Lab → Chú Gác Trạm; bản 1.0.0 thay toàn bộ file bằng `ChuGacTram-*`.
+> Bộ cài Windows build trên GitHub Actions: repo mã nguồn, workflow `build-windows.yml` (đẩy tag
+> `win-…`), tải ở mục Artifacts của lần chạy.
