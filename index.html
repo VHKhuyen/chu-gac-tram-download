@@ -66,7 +66,7 @@
     <div class="meta">
       <a id="dl-a" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac-apple.zip">Mac chip Apple</a> ·
       <a id="dl-b" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-mac-intel.zip">Mac Intel</a> ·
-      <a id="dl-c" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-linux-x86_64.AppImage">Linux (thử nghiệm)</a> ·
+      <a id="dl-c" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-linux-amd64.deb">Linux (thử nghiệm)</a> ·
       <a href="huong-dan.html">Hướng dẫn sử dụng</a>
     </div>
     <div class="meta">Mở app cần đăng nhập bằng tài khoản dlgbox.</div>
@@ -93,7 +93,7 @@
       <details><summary>Windows báo "Windows protected your PC"?</summary><p>Bấm More info → Run anyway.</p></details>
       <details><summary>Mac của tôi là chip Apple hay Intel?</summary><p>Bấm logo Apple → About This Mac. Dòng Chip ghi "Apple M…" là chip Apple; dòng Processor ghi "Intel" là Intel.</p></details>
       <details><summary>Mac nạp được Rainlogger không?</summary><p>Chưa. Phần mềm nạp của SIMCom chỉ chạy trên Windows.</p></details>
-      <details><summary>Bản Linux dùng thế nào?</summary><p>Bản thử nghiệm, chưa thử trên nhiều máy. Cần Linux 64-bit (x86_64), Ubuntu 22.04 trở lên. Tải về, chạy <code>chmod +x KhuyenLab-linux-x86_64.AppImage</code> rồi mở. Báo lỗi FUSE thì cài <code>libfuse2</code>. Dùng cổng serial: chạy một lần <code>sudo usermod -aG dialout $USER</code> rồi đăng xuất, đăng nhập lại.</p></details>
+      <details><summary>Bản Linux dùng thế nào?</summary><p>Bản thử nghiệm, chưa thử trên nhiều máy. Cần Linux 64-bit (x86_64). Ubuntu 22.04 trở lên, Debian 12: tải bộ cài <code>.deb</code>, bấm đúp hoặc chạy <code>sudo apt install ./KhuyenLab-linux-amd64.deb</code>; app có trong menu ứng dụng, cắm dây USB–UART là dùng được. Bản Linux khác: tải <a href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/KhuyenLab-linux-x86_64.AppImage">AppImage</a>, chạy <code>chmod +x</code> rồi mở.</p></details>
       <details><summary>Cắm dây mà app không thấy cổng?</summary><p>Cài driver CH340, hoặc thử dây khác (dây chỉ sạc không có dữ liệu).</p></details>
       <details><summary>Cập nhật bản mới thế nào?</summary><p>App tự báo "Có bản mới" ở thanh bên. Bấm Tải bản mới rồi chạy bộ cài.</p></details>
     </div>
@@ -108,7 +108,7 @@ const BASE = "https://github.com/weatherplus-jsc/khuyen-lab-download/releases/la
 const WIN = { label: "Tải cho Windows", short: "Windows", file: "KhuyenLab-Setup.exe" };
 const APPLE = { label: "Tải cho Mac chip Apple", short: "Mac chip Apple", file: "KhuyenLab-mac-apple.zip" };
 const INTEL = { label: "Tải cho Mac Intel", short: "Mac Intel", file: "KhuyenLab-mac-intel.zip" };
-const LINUX = { label: "Tải cho Linux (thử nghiệm)", short: "Linux (thử nghiệm)", file: "KhuyenLab-linux-x86_64.AppImage" };
+const LINUX = { label: "Tải cho Linux (thử nghiệm)", short: "Linux (thử nghiệm)", file: "KhuyenLab-linux-amd64.deb" };
 
 function macIsIntel() {
   try {
