@@ -1,6 +1,6 @@
 # Chú Gác Trạm: tải về
 
-Trang tải app Chú Gác Trạm cho kỹ thuật viên WeatherPlus: **https://weatherplus-jsc.github.io/khuyen-lab-download/**
+Trang tải app Chú Gác Trạm cho kỹ thuật viên WeatherPlus: **https://vhkhuyen.github.io/chu-gac-tram-download/**
 
 Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), không chứa mã nguồn.
 
@@ -13,8 +13,8 @@ Repo này chỉ chứa trang tải và các bản phát hành (mục Releases), 
    `ChuGacTram-mac-apple.zip` và `ChuGacTram-mac-intel.zip`, ghi chú dạng danh sách `- ...`:
 
    ```
-   gh release create vX.Y.Z ChuGacTram-Setup.exe --repo weatherplus-jsc/khuyen-lab-download --title "Chú Gác Trạm X.Y.Z" --notes-file ghi-chu.md
-   gh release upload vX.Y.Z ChuGacTram-mac-apple.zip ChuGacTram-mac-intel.zip --repo weatherplus-jsc/khuyen-lab-download
+   gh release create vX.Y.Z ChuGacTram-Setup.exe --repo VHKhuyen/chu-gac-tram-download --title "Chú Gác Trạm X.Y.Z" --notes-file ghi-chu.md
+   gh release upload vX.Y.Z ChuGacTram-mac-apple.zip ChuGacTram-mac-intel.zip --repo VHKhuyen/chu-gac-tram-download
    ```
 
 Nút tải trên trang luôn trỏ tới bản mới nhất (`releases/latest/download/...`), không cần sửa trang.

@@ -62,11 +62,11 @@
     <img src="icon.png" alt="">
     <h1>Chú Gác Trạm</h1>
     <p>Nạp nhanh. Kiểm tra chắc.</p>
-    <a class="btn" id="dl-main" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/ChuGacTram-Setup.exe">Tải cho Windows</a>
+    <a class="btn" id="dl-main" href="https://github.com/VHKhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-Setup.exe">Tải cho Windows</a>
     <div class="meta">
-      Bản khác: <a id="dl-a" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/ChuGacTram-mac-apple.zip">Mac chip Apple</a> ·
-      <a id="dl-b" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/ChuGacTram-mac-intel.zip">Mac Intel</a> ·
-      <a id="dl-c" href="https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/ChuGacTram-linux-amd64.deb">Linux</a>
+      Bản khác: <a id="dl-a" href="https://github.com/VHKhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-mac-apple.zip">Mac chip Apple</a> ·
+      <a id="dl-b" href="https://github.com/VHKhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-mac-intel.zip">Mac Intel</a> ·
+      <a id="dl-c" href="https://github.com/VHKhuyen/chu-gac-tram-download/releases/latest/download/ChuGacTram-linux-amd64.deb">Linux</a>
     </div>
     <div class="meta">Mở app cần đăng nhập bằng tài khoản dlgbox. <a href="huong-dan.html">Hướng dẫn sử dụng</a></div>
   </div>
@@ -103,7 +103,7 @@
 // Mac: trình duyệt luôn báo "Intel" nên đoán chip qua tên card đồ hoạ (Chrome: "Apple M1",
 // "Intel Iris"…); Safari giấu tên (chỉ "Apple GPU") thì mặc định chip Apple.
 // Hỏi GitHub xem bản mới nhất có đủ file chưa. Lỗi mạng: link "latest/download" cố định vẫn tải được.
-const BASE = "https://github.com/weatherplus-jsc/khuyen-lab-download/releases/latest/download/";
+const BASE = "https://github.com/VHKhuyen/chu-gac-tram-download/releases/latest/download/";
 const WIN = { label: "Tải cho Windows", short: "Windows", file: "ChuGacTram-Setup.exe" };
 const APPLE = { label: "Tải cho Mac chip Apple", short: "Mac chip Apple", file: "ChuGacTram-mac-apple.zip" };
 const INTEL = { label: "Tải cho Mac Intel", short: "Mac Intel", file: "ChuGacTram-mac-intel.zip" };
@@ -131,7 +131,7 @@ const links = [["dl-main", "label"], ["dl-a", "short"], ["dl-b", "short"], ["dl-
 
 (async () => {
   try {
-    const r = await fetch("https://api.github.com/repos/weatherplus-jsc/khuyen-lab-download/releases/latest");
+    const r = await fetch("https://api.github.com/repos/VHKhuyen/chu-gac-tram-download/releases/latest");
     if (!r.ok) return;
     const rel = await r.json();
     for (const [el, item] of links) {
